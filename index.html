@@ -42,6 +42,38 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 .yandex-player{display:block;width:100%;height:180px;border:0;border-radius:10px;background:#fff;margin-top:9px}
 .radio-hint{font-size:11px;color:#718b91;line-height:1.5;margin:8px 0}
 
+
+/* appearance.exe / themes v0.6 */
+body[data-theme="petrichor"]{--page:#d8eff3;--page2:#f3f7f0;--ink:#29424a;--muted:#718b91;--line:#b6d0d4;--panel:rgba(250,255,255,.94);--panel2:#f4fafb;--accent:#c5e3e9;--accent2:#dceff0;--saved:#fff7f2;--edge:#c5dadd}
+body[data-theme="midnight"]{--page:#171923;--page2:#252a3a;--ink:#e7eaf4;--muted:#a5adc2;--line:#41485e;--panel:rgba(37,41,57,.96);--panel2:#30364a;--accent:#596783;--accent2:#414b65;--saved:#343044;--edge:#59627b}
+body[data-theme="autumn"]{--page:#d8b995;--page2:#f1dfc7;--ink:#59402f;--muted:#8b6d55;--line:#c7a582;--panel:rgba(255,247,235,.95);--panel2:#f8ead8;--accent:#d9b48c;--accent2:#ead1b3;--saved:#f4e1d0;--edge:#d0ad89}
+body[data-theme="lavender"]{--page:#d9cfea;--page2:#f1eafa;--ink:#514365;--muted:#827394;--line:#c6b8d8;--panel:rgba(250,246,255,.95);--panel2:#f1eafa;--accent:#cbbce0;--accent2:#e3d9f0;--saved:#f3eaf5;--edge:#cbbce0}
+body[data-theme="vampire"]{--page:#21151d;--page2:#42212e;--ink:#f0dfe5;--muted:#c09ba9;--line:#704052;--panel:rgba(48,29,40,.96);--panel2:#3b2633;--accent:#8d3e56;--accent2:#633044;--saved:#472b39;--edge:#855064}
+body[data-theme="gojo"]{--page:#dcecf8;--page2:#f4f8fc;--ink:#294967;--muted:#718da8;--line:#b6d1e8;--panel:rgba(250,253,255,.96);--panel2:#edf6fc;--accent:#a9d2f0;--accent2:#d7eafa;--saved:#e9f3fb;--edge:#b7d4eb}
+body[data-theme="rose"]{--page:#f0dce5;--page2:#fff1f4;--ink:#704657;--muted:#a47b8b;--line:#e0bdcb;--panel:rgba(255,249,251,.96);--panel2:#fff0f5;--accent:#e7b9cc;--accent2:#f5dce6;--saved:#f8e7ed;--edge:#e5bfd0}
+body[data-theme="sage"]{--page:#dce5d8;--page2:#f1f3e9;--ink:#405347;--muted:#7d9180;--line:#bdcdbd;--panel:rgba(249,252,246,.96);--panel2:#edf2e8;--accent:#b9cbb6;--accent2:#dce8d8;--saved:#e9eee2;--edge:#c1d0bd}
+body{background:linear-gradient(145deg,var(--page),var(--page2) 75%);color:var(--ink)}
+.topbar,.widget,.dock,.window{background:var(--panel);border-color:var(--line);color:var(--ink);box-shadow:0 4px 14px #00000012}
+.status,.muted,.widget p,.radio-hint,.radio-track p{color:var(--muted)}
+.welcome small,.section-title,.eyebrow{color:var(--muted)}
+.app-icon{background:var(--panel);border-color:var(--line);color:var(--ink)}
+.winbar{background:linear-gradient(90deg,var(--accent2),var(--panel2));color:var(--ink)}
+.winbar button,.dock button{color:var(--ink)}
+.address,.page-input,.mood-input,.radio-form input,.radio-form textarea,.radio-filter{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.tools button,.tab,.primary,.site-link,.secondary,.radio-track-actions button,.radio-track-actions a{background:var(--panel2);border-color:var(--edge);color:var(--ink)}
+.tab.active,.primary{background:var(--accent2)}
+.mini-card,.saved-page,.empty,.mood-empty,.mood-item,.radio-form,.radio-track{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.radio-shell{background:linear-gradient(145deg,var(--accent2),var(--panel2));border-color:var(--line)}
+.radio-player{background:var(--panel);border-color:var(--line)}
+.radio-cover,.radio-track img{background:var(--accent2)}
+.mood-section{border-color:var(--line)}
+.theme-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+.theme-choice{display:flex;align-items:center;gap:9px;text-align:left;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel2);color:var(--ink);min-width:0}
+.theme-choice.active{outline:2px solid var(--ink);outline-offset:1px}
+.theme-dots{display:flex;gap:3px;flex-shrink:0}
+.theme-dots i{display:block;width:13px;height:26px;border-radius:5px}
+.theme-choice span:last-child{font-size:12px;font-weight:600}
+
 </style>
 </head>
 <body>
@@ -57,7 +89,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <button class="app" onclick="goSite('character.wiki')"><span class="app-icon">▤</span><span>character.wiki</span></button>
 <button class="app" onclick="goSite('lost.page')"><span class="app-icon">✧</span><span>lost.page</span></button>
 <button class="app" onclick="openWindow('pages')"><span class="app-icon">＋</span><span>Мои страницы</span></button>
-</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.5 · пространство принадлежит тебе</p>
+<button class="app" onclick="openWindow('settings')"><span class="app-icon">⚙</span><span>Оформление</span></button>
+</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.6 · пространство принадлежит тебе</p>
 </main>
 <nav class="dock"><button onclick="closeAll()">⌂</button><button onclick="openWindow('browser')">⌕</button><button onclick="openWindow('pages')">▧</button><button onclick="openWindow('about')">ⓘ</button></nav>
 <section class="window" id="browser"><div class="winbar"><span>⌕ внутренний браузер</span><button onclick="closeAll()">✕</button></div><div class="winbody">
@@ -67,7 +100,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <section class="window" id="wiki"><div class="winbar"><span>▤ character.wiki</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>Кто оставил след?</h2><p>Здесь будут профили персонажей, цитаты, связи, любимые сцены и фандомные заметки.</p></div></section>
 <section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">СЛУЧАЙНАЯ НАХОДКА</p><h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button></div></section>
 <section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">Страницы сохраняются только в этом браузере на твоём устройстве.</p></div></section>
-<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.5 — внутренний браузер, архив настроений и радиостанция со встроенным плеером Яндекс Музыки.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
+<section class="window" id="settings"><div class="winbar"><span>⚙ appearance.exe · оформление</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ВЫБЕРИ ЦВЕТ СВОЕГО ПРОСТРАНСТВА</p><h2>Темы интерфейса</h2><p>Меняются только оттенки. Расположение и функции приложения остаются прежними.</p><div id="themeChoices" class="theme-list"></div><p class="muted">Выбранная тема сохранится на этом устройстве.</p></div></section>
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.6 — восемь цветовых тем, внутренний браузер, архив настроений и радиостанция со встроенным плеером Яндекс Музыки.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
 <script>
 const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','lost.page':'lost','my.pages':'pages'};
 let tabs=[{id:1,items:['petrichor://home'],pos:0}],active=1,next=2;
@@ -152,6 +186,27 @@ files.forEach(file=>{if(!file.type.startsWith('image/')){done++;return}let reade
 }
 function showPage(i){let p=JSON.parse(localStorage.getItem('pw_pages')||'[]')[i];if(p)document.getElementById('browserContent').innerHTML='<h2>'+esc(p.title)+'</h2><div class="saved-page">'+esc(p.body)+'</div>'}
 function savePage(){let title=document.getElementById('pageTitle').value.trim()||'без названия',body=document.getElementById('pageBody').value.trim(),p=JSON.parse(localStorage.getItem('pw_pages')||'[]');p.push({title,body});localStorage.setItem('pw_pages',JSON.stringify(p));document.getElementById('pageTitle').value='';document.getElementById('pageBody').value='';document.getElementById('count').textContent=(6+p.length)+' адресов ждут тебя';document.getElementById('pageOutput').innerHTML=p.map((x,i)=>`<button class="site-link" onclick="openWindow('browser');navigate('my.pages');setTimeout(()=>showPage(${i}),30)"><b>${esc(x.title)}</b><span class="muted">открыть</span></button>`).join('')}
+
+const themes=[
+ {id:'petrichor',name:'Petrichor',colors:['#d8eff3','#f3f7f0','#29424a']},
+ {id:'midnight',name:'Midnight',colors:['#171923','#30364a','#e7eaf4']},
+ {id:'autumn',name:'Autumn',colors:['#d8b995','#f1dfc7','#59402f']},
+ {id:'lavender',name:'Lavender',colors:['#d9cfea','#f1eafa','#514365']},
+ {id:'vampire',name:'Vampire',colors:['#21151d','#633044','#f0dfe5']},
+ {id:'gojo',name:'Gojo Satoru',colors:['#dcecf8','#a9d2f0','#294967']},
+ {id:'rose',name:'Rose',colors:['#f0dce5','#e7b9cc','#704657']},
+ {id:'sage',name:'Sage',colors:['#dce5d8','#b9cbb6','#405347']}
+];
+function applyTheme(id){
+ const theme=themes.find(t=>t.id===id)||themes[0];
+ document.body.dataset.theme=theme.id;
+ try{localStorage.setItem('pw_theme',theme.id)}catch(e){}
+ const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.content=theme.colors[0];
+ const holder=document.getElementById('themeChoices');
+ if(holder)holder.innerHTML=themes.map(t=>`<button class="theme-choice ${t.id===theme.id?'active':''}" onclick="applyTheme('${t.id}')"><span class="theme-dots"><i style="background:${t.colors[0]}"></i><i style="background:${t.colors[1]}"></i><i style="background:${t.colors[2]}"></i></span><span>${t.name}</span></button>`).join('');
+}
+
+try{applyTheme(localStorage.getItem('pw_theme')||'petrichor')}catch(e){applyTheme('petrichor')}
 document.getElementById('dateText').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});render();
 </script>
 </body></html>
