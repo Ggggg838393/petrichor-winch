@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d8eff3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="petrichor.winch">
+<link rel="manifest" href="manifest.webmanifest">
+<title>petrichor.winch</title>
+<style>
+:root{--ink:#29424a;--line:#8eb6bf;--glass:rgba(250,255,255,.91);--blue:#d8eff3;--pink:#f5dfe2}
+*{box-sizing:border-box} body{margin:0;color:var(--ink);font-family:Tahoma,Verdana,sans-serif;min-height:100vh;background:linear-gradient(145deg,#c7e7ee 0%,#e9f2e7 48%,#f6e2dc 100%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.23;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:12px 12px}
+.desktop{min-height:100svh;padding:18px 15px 86px;position:relative}
+.topbar{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.68);border:1px solid #fff;border-radius:12px;padding:10px 13px;box-shadow:0 3px 12px #658b9630;font-size:12px}
+.brand{font-weight:bold;letter-spacing:1.2px;font-size:15px}.status{opacity:.8}
+.welcome{margin:28px 5px 18px}.welcome small{letter-spacing:2px;text-transform:uppercase;font-size:10px;color:#577983}.welcome h1{font-size:clamp(25px,7vw,36px);margin:7px 0 5px;font-weight:500}.welcome p{font-size:12px;line-height:1.5;margin:0;max-width:290px}
+.widget-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}.widget{background:var(--glass);border:1px solid white;border-radius:13px;padding:12px;box-shadow:0 4px 14px #557d8720}.widget .label{font-size:9px;letter-spacing:1.5px;text-transform:uppercase;color:#77949a}.widget strong{display:block;font-size:14px;margin-top:7px}.widget p{font-size:10px;margin:5px 0 0;color:#6b858b}
+.section-title{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin:22px 4px 12px;color:#55747c}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:17px 9px}
+.app{border:0;background:transparent;color:var(--ink);font:inherit;text-align:center;padding:0;cursor:pointer}
+.app-icon{width:58px;height:54px;margin:auto auto 7px;border-radius:14px;background:rgba(255,255,255,.8);border:1px solid white;box-shadow:0 4px 9px #507d8528;display:grid;place-items:center;font-size:25px;position:relative}
+.app-icon:after{content:"";position:absolute;inset:4px;border:1px dashed #a6c5c9;border-radius:10px}
+.app span:last-child{font-size:10px}
+.bottom-note{margin:26px 4px 0;font-size:10px;color:#66828a;text-align:center}
+.dock{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-around;gap:8px;padding:10px;background:rgba(255,255,255,.78);border:1px solid white;border-radius:17px;box-shadow:0 5px 20px #557d8730;backdrop-filter:blur(12px)}
+.dock button{border:0;background:transparent;color:var(--ink);font-size:19px;padding:2px 9px}
+.window{display:none;position:fixed;z-index:10;inset:8% 4% 12%;background:#faffff;border:1px solid #86afb7;border-radius:14px;box-shadow:0 12px 40px #355d6655;overflow:hidden}
+.window.open{display:flex;flex-direction:column}
+.winbar{background:linear-gradient(90deg,#d9eff1,#f5e8e4);padding:11px 12px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #b7d0d3;font-size:12px;font-weight:bold}
+.winbar button{border:0;background:#ffffffa8;border-radius:7px;padding:5px 9px;color:var(--ink)}
+.winbody{padding:16px;overflow:auto;font-size:13px;line-height:1.6;flex:1}
+.address{width:100%;padding:10px;border:1px solid #b6d0d4;border-radius:8px;background:#f4fafb;color:var(--ink);margin:5px 0 12px}
+.site-list{display:grid;gap:9px}.site-link{border:1px solid #c5dadd;background:#f4fbfb;border-radius:10px;padding:12px;text-align:left;color:var(--ink);font:inherit}
+.site-link b{display:block}.muted{color:#718b91;font-size:11px}
+textarea,input{font:inherit}.page-input{width:100%;border:1px solid #bfd5d8;border-radius:8px;padding:10px;margin:5px 0 10px}.primary{border:0;border-radius:8px;padding:10px 13px;background:#d7edf0;color:#29424a;font-weight:bold}
+.saved-page{background:#fff7f2;border:1px solid #ead3cc;border-radius:10px;padding:12px;margin-top:12px;white-space:pre-wrap}
+@media(min-width:650px){.desktop{max-width:680px;margin:auto}.window{max-width:560px;left:50%;right:auto;width:90%;transform:translateX(-50%)}}
+</style>
+</head>
+<body>
+<main class="desktop">
+  <header class="topbar"><span class="brand">petrichor.winch</span><span class="status">личная сеть · подключено</span></header>
+  <section class="welcome"><small>добро пожаловать обратно</small><h1>Твой маленький интернет.</h1><p>Здесь можно блуждать по страницам, находить странные уголки сети и создавать собственные места.</p></section>
+  <section class="widget-row">
+    <div class="widget"><div class="label">сегодня</div><strong id="dateText">15 декабря</strong><p>хороший день потеряться в сети</p></div>
+    <div class="widget"><div class="label">состояние сети</div><strong>всё на месте ♡</strong><p>6 адресов ждут тебя</p></div>
+  </section>
+  <div class="section-title">рабочий стол</div>
+  <section class="apps">
+    <button class="app" onclick="openWindow('browser')"><span class="app-icon">⌕</span><span>Браузер</span></button>
+    <button class="app" onclick="openWindow('mood')"><span class="app-icon">✿</span><span>moodboard.exe</span></button>
+    <button class="app" onclick="openWindow('radio')"><span class="app-icon">♫</span><span>radio.petrichor</span></button>
+    <button class="app" onclick="openWindow('wiki')"><span class="app-icon">▤</span><span>character.wiki</span></button>
+    <button class="app" onclick="openWindow('lost')"><span class="app-icon">✧</span><span>lost.page</span></button>
+    <button class="app" onclick="openWindow('pages')"><span class="app-icon">＋</span><span>Мои страницы</span></button>
+  </section>
+  <p class="bottom-note">версия 0.1 · пространство принадлежит тебе</p>
+</main>
+<nav class="dock"><button aria-label="Главная" onclick="closeAll()">⌂</button><button aria-label="Браузер" onclick="openWindow('browser')">⌕</button><button aria-label="Мои страницы" onclick="openWindow('pages')">▧</button><button aria-label="Информация" onclick="openWindow('about')">ⓘ</button></nav>
+
+<section class="window" id="browser"><div class="winbar"><span>⌕ внутренний браузер</span><button onclick="closeAll()">✕</button></div><div class="winbody"><div class="muted">АДРЕСНАЯ СТРОКА</div><input class="address" id="address" value="petrichor://home" readonly><p>Выбери адрес, чтобы исследовать внутреннюю сеть:</p><div class="site-list">
+<button class="site-link" onclick="openWindow('mood')"><b>moodboard.exe</b><span class="muted">визуальные подборки и настроение</span></button>
+<button class="site-link" onclick="openWindow('radio')"><b>radio.petrichor</b><span class="muted">музыкальные заметки и плейлисты</span></button>
+<button class="site-link" onclick="openWindow('wiki')"><b>character.wiki</b><span class="muted">персонажи и их истории</span></button>
+<button class="site-link" onclick="openWindow('lost')"><b>lost.page</b><span class="muted">необычные находки сети</span></button>
+</div></div></section>
+
+<section class="window" id="mood"><div class="winbar"><span>✿ moodboard.exe</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">АРХИВ НАСТРОЕНИЙ / №001</p><h2>Собери атмосферу.</h2><p>Место для визуальных идей, цветов, фотографий и маленьких деталей, из которых складывается настроение.</p><div class="widget-row"><div class="widget">☁️<strong>после дождя</strong><p>мокрый асфальт · окна · тишина</p></div><div class="widget">📼<strong>2010-е</strong><p>старые блоги · плёнка · музыка</p></div></div><p class="muted">В следующих версиях здесь появится собственная доска с изображениями.</p></div></section>
+
+<section class="window" id="radio"><div class="winbar"><span>♫ radio.petrichor</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЭФИР / ЛИЧНАЯ КОЛЛЕКЦИЯ</p><h2>Твоя радиостанция.</h2><p>Пока это место для названий песен, альбомов и музыкальных воспоминаний. Реальное воспроизведение добавим позже, не используя нелегальные источники.</p><div class="saved-page">сейчас в эфире: тишина между треками ♡</div></div></section>
+
+<section class="window" id="wiki"><div class="winbar"><span>▤ character.wiki</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">БАЗА ПЕРСОНАЖЕЙ</p><h2>Кто оставил след?</h2><p>Здесь будут профили персонажей, цитаты, связи, любимые сцены и фандомные заметки.</p><div class="saved-page">скоро: карточки персонажей и собственные фан-страницы</div></div></section>
+
+<section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">СЛУЧАЙНАЯ НАХОДКА</p><h2>Ты нашла страницу №001.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomFind()">найти другую заметку</button><p id="randomText" class="muted"></p></div></section>
+
+<section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">На этом первом этапе страницы сохраняются в памяти браузера на этом устройстве.</p></div></section>
+
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Твой личный виртуальный интернет. Версия 0.1 — первый интерактивный макет.</p><p>Это пока веб-прототип, а не приложение из App Store. Для установки на главный экран позже понадобится открыть его по защищённой ссылке в Safari.</p><p class="muted">Создано постепенно, без платных функций.</p></div></section>
+<script>
+function openWindow(id){closeAll();document.getElementById(id).classList.add('open');}
+function closeAll(){document.querySelectorAll('.window').forEach(w=>w.classList.remove('open'));}
+function randomFind(){const notes=['кто-то оставил здесь плейлист для поездки в ночном автобусе.','на этой странице пахнет дождём и старыми книгами.','ссылка ведёт в никуда. но оформление красивое.','сегодняшняя находка: фотография неба, которую никто не подписал.'];document.getElementById('randomText').textContent=notes[Math.floor(Math.random()*notes.length)];}
+function savePage(){const title=document.getElementById('pageTitle').value.trim()||'без названия';const body=document.getElementById('pageBody').value.trim();const pages=JSON.parse(localStorage.getItem('pw_pages')||'[]');pages.push({title,body});localStorage.setItem('pw_pages',JSON.stringify(pages));renderPages();}
+function renderPages(){const pages=JSON.parse(localStorage.getItem('pw_pages')||'[]');document.getElementById('pageOutput').innerHTML=pages.map(p=>'<div class="saved-page"><b></b><div></div></div>').join('');[...document.querySelectorAll('#pageOutput .saved-page')].forEach((el,i)=>{el.querySelector('b').textContent=pages[i].title;el.querySelector('div').textContent=pages[i].body;});}
+const d=new Date();document.getElementById('dateText').textContent=d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});renderPages();
+</script>
+</body></html>
