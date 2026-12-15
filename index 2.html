@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#d8eff3">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="petrichor.winch">
+<title>petrichor.winch</title>
+<style>
+:root{--ink:#29424a;--line:#b6d0d4;--glass:rgba(250,255,255,.93)}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Tahoma,Verdana,sans-serif;min-height:100vh;background:linear-gradient(145deg,#c7e7ee,#e9f2e7 52%,#f6e2dc)}
+button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
+.desktop{padding:18px 15px 90px;max-width:680px;margin:auto}
+.topbar,.widget,.dock,.window{background:var(--glass);border:1px solid white;box-shadow:0 4px 14px #557d8720}
+.topbar{display:flex;justify-content:space-between;border-radius:12px;padding:12px;font-size:12px}.brand{font-weight:bold;letter-spacing:1px}.status,.muted{color:#718b91;font-size:11px}
+.welcome{margin:28px 5px 18px}.welcome small,.section-title{letter-spacing:2px;text-transform:uppercase;font-size:10px;color:#577983}.welcome h1{font-size:clamp(27px,7vw,36px);font-weight:500;margin:8px 0}.welcome p{font-size:13px;line-height:1.5}
+.widget-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.widget{border-radius:13px;padding:12px}.widget strong{display:block;margin:7px 0}.widget p{font-size:11px;color:#718b91;margin:0}
+.section-title{margin:25px 4px 14px}.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 8px}.app{border:0;background:transparent;text-align:center;padding:0}.app-icon{display:grid;place-items:center;margin:auto auto 7px;width:62px;height:58px;border-radius:14px;background:#ffffffd9;border:1px dashed #a6c5c9;font-size:26px}.app span:last-child{font-size:10px}
+.dock{position:fixed;z-index:5;bottom:12px;left:12px;right:12px;display:flex;justify-content:space-around;border-radius:17px;padding:12px;backdrop-filter:blur(12px)}.dock button{border:0;background:transparent;font-size:20px}
+.window{display:none;position:fixed;z-index:10;inset:5% 3% 10%;border:1px solid #86afb7;border-radius:14px;overflow:hidden}.window.open{display:flex;flex-direction:column}
+.winbar{background:linear-gradient(90deg,#d9eff1,#f5e8e4);padding:12px;display:flex;justify-content:space-between;font-size:12px;font-weight:bold}.winbar button{border:0;border-radius:7px;background:#ffffffb8;padding:5px 10px}
+.winbody{padding:15px;overflow:auto;line-height:1.55;font-size:13px;flex:1}
+.address,.page-input,.mood-input{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;background:#f4fafb;color:var(--ink);margin:5px 0 9px}
+.tools,.tabs{display:flex;gap:6px;overflow:auto;margin:6px 0 12px}.tools button,.tab,.primary,.site-link,.secondary{border:1px solid #c5dadd;background:#f4fbfb;border-radius:9px;padding:9px 11px}.tools button{flex:1}.tab{white-space:nowrap;font-size:11px}.tab.active{background:#dceff0;font-weight:bold}
+.site-list{display:grid;gap:9px}.site-link{display:block;width:100%;text-align:left;color:var(--ink);margin:7px 0}.site-link b{display:block}.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini-card,.saved-page,.empty{background:#f6fbfb;border:1px solid #d2e3e5;border-radius:10px;padding:12px;margin:9px 0}.saved-page{background:#fff7f2;border-color:#ead3cc;white-space:pre-wrap}.primary{background:#d7edf0;font-weight:bold}.secondary{background:#fff;border:1px solid #c5dadd;border-radius:9px;padding:9px 11px}
+.mood-section{border-top:1px solid #d6e5e6;margin-top:17px;padding-top:13px}.mood-section h3{font-size:13px;margin:4px 0 8px}.mood-actions{display:flex;gap:7px;flex-wrap:wrap}.mood-actions button{flex:1}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.swatch{width:43px;height:43px;border-radius:10px;border:1px solid #ffffff;box-shadow:0 1px 5px #29424a30;position:relative}.swatch button{position:absolute;right:-5px;top:-7px;border:0;border-radius:50%;background:#fff;width:19px;height:19px;font-size:12px;padding:0}.mood-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.mood-item{border:1px solid #d2e3e5;border-radius:10px;background:#fff;padding:8px;min-width:0}.mood-item img{width:100%;height:130px;object-fit:cover;border-radius:7px;display:block}.mood-item p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.mood-item button{font-size:11px}.mood-empty{padding:13px;background:#f6fbfb;border-radius:10px;color:#718b91;font-size:12px}
+</style>
+</head>
+<body>
+<main class="desktop">
+<header class="topbar"><span class="brand">petrichor.winch</span><span class="status">личная сеть · подключено</span></header>
+<section class="welcome"><small>добро пожаловать обратно</small><h1>Твой маленький интернет.</h1><p>Здесь можно блуждать по страницам, находить странные уголки сети и создавать собственные места.</p></section>
+<section class="widget-row"><div class="widget"><span class="muted">СЕГОДНЯ</span><strong id="dateText"></strong><p>хороший день потеряться в сети</p></div><div class="widget"><span class="muted">СОСТОЯНИЕ СЕТИ</span><strong>всё на месте ♡</strong><p id="count">6 адресов ждут тебя</p></div></section>
+<div class="section-title">рабочий стол</div>
+<section class="apps">
+<button class="app" onclick="openWindow('browser')"><span class="app-icon">⌕</span><span>Браузер</span></button>
+<button class="app" onclick="goSite('moodboard.exe')"><span class="app-icon">✿</span><span>moodboard.exe</span></button>
+<button class="app" onclick="goSite('radio.petrichor')"><span class="app-icon">♫</span><span>radio.petrichor</span></button>
+<button class="app" onclick="goSite('character.wiki')"><span class="app-icon">▤</span><span>character.wiki</span></button>
+<button class="app" onclick="goSite('lost.page')"><span class="app-icon">✧</span><span>lost.page</span></button>
+<button class="app" onclick="openWindow('pages')"><span class="app-icon">＋</span><span>Мои страницы</span></button>
+</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.3 · пространство принадлежит тебе</p>
+</main>
+<nav class="dock"><button onclick="closeAll()">⌂</button><button onclick="openWindow('browser')">⌕</button><button onclick="openWindow('pages')">▧</button><button onclick="openWindow('about')">ⓘ</button></nav>
+<section class="window" id="browser"><div class="winbar"><span>⌕ внутренний браузер</span><button onclick="closeAll()">✕</button></div><div class="winbody">
+<div class="tabs" id="tabs"></div><span class="muted">АДРЕСНАЯ СТРОКА</span><input id="address" class="address" value="petrichor://home" onkeydown="if(event.key==='Enter')goAddress()">
+<div class="tools"><button onclick="step(-1)">←</button><button onclick="step(1)">→</button><button onclick="goHome()">⌂</button><button onclick="randomSite()">↝ Случайно</button></div><div id="browserContent"></div></div></section>
+<section class="window" id="radio"><div class="winbar"><span>♫ radio.petrichor</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>Твоя радиостанция.</h2><p>Место для названий песен, альбомов и музыкальных воспоминаний.</p><div class="saved-page">сейчас в эфире: тишина между треками ♡</div></div></section>
+<section class="window" id="wiki"><div class="winbar"><span>▤ character.wiki</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>Кто оставил след?</h2><p>Здесь будут профили персонажей, цитаты, связи, любимые сцены и фандомные заметки.</p></div></section>
+<section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">СЛУЧАЙНАЯ НАХОДКА</p><h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button></div></section>
+<section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">Страницы сохраняются только в этом браузере на твоём устройстве.</p></div></section>
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.3 — внутренний браузер и личный архив настроений.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
+<script>
+const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','lost.page':'lost','my.pages':'pages'};
+let tabs=[{id:1,items:['petrichor://home'],pos:0}],active=1,next=2;
+const tab=()=>tabs.find(t=>t.id===active),addr=()=>tab().items[tab().pos];
+function closeAll(){document.querySelectorAll('.window').forEach(x=>x.classList.remove('open'))}
+function openWindow(id){closeAll();if(id==='mood'){goSite('moodboard.exe');return}document.getElementById(id).classList.add('open');if(id==='browser')render()}
+function goSite(a){openWindow('browser');navigate(a)}
+function normalize(a){return a.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'').replace(/^petrichor:\/\//,'')}
+function resolve(a){return known[normalize(a)]||null}
+function navigate(a){let id=resolve(a);if(!id){document.getElementById('address').value=a;document.getElementById('browserContent').innerHTML='<div class="empty">Такого адреса пока нет. Попробуй moodboard.exe, radio.petrichor, character.wiki или lost.page.</div>';return}let v=id==='home'?'petrichor://home':Object.keys(known).find(k=>known[k]===id);let t=tab();t.items=t.items.slice(0,t.pos+1);t.items.push(v);t.pos++;render()}
+function goAddress(){navigate(document.getElementById('address').value)}
+function goHome(){navigate('petrichor://home')}
+function step(n){let t=tab();let p=t.pos+n;if(p>=0&&p<t.items.length){t.pos=p;render()}}
+function randomSite(){let a=['moodboard.exe','radio.petrichor','character.wiki','lost.page'];navigate(a[Math.floor(Math.random()*a.length)])}
+function addTab(){tabs.push({id:next++,items:['petrichor://home'],pos:0});active=tabs[tabs.length-1].id;render()}
+function render(){document.getElementById('address').value=addr();document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="tab ${t.id===active?'active':''}" onclick="active=${t.id};render()">вкладка ${t.id}</button>`).join('')+'<button class="tab" onclick="addTab()">＋ новая</button>';
+let id=resolve(addr()),el=document.getElementById('browserContent');
+if(id==='home'){el.innerHTML='<p class="muted">ВНУТРЕННЯЯ СЕТЬ / ГЛАВНАЯ</p><h2>Куда сегодня?</h2>'+['moodboard.exe','radio.petrichor','character.wiki','lost.page','my.pages'].map(a=>`<button class="site-link" onclick="navigate('${a}')"><b>${a}</b><span class="muted">открыть страницу</span></button>`).join('');return}
+if(id==='pages'){let p=JSON.parse(localStorage.getItem('pw_pages')||'[]');el.innerHTML='<h2>Твои страницы</h2>'+(p.length?p.map((x,i)=>`<button class="site-link" onclick="showPage(${i})"><b>${esc(x.title)}</b><span class="muted">открыть</span></button>`).join(''):'<div class="empty">Пока пусто. Создай страницу через «Мои страницы» на рабочем столе.</div>');return}
+if(id==='mood'){renderMood(el);return}
+const content={radio:'<h2>Твоя радиостанция.</h2><p>Место для названий песен, альбомов и музыкальных воспоминаний.</p><div class="saved-page">сейчас в эфире: тишина между треками ♡</div>',wiki:'<h2>Кто оставил след?</h2><p>Профили персонажей, цитаты, связи и фандомные заметки.</p>',lost:'<h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button>'};el.innerHTML=content[id]||'<div class="empty">Страница пока пуста.</div>'}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function getMood(){try{return JSON.parse(localStorage.getItem('pw_mood')||'{"notes":[],"colors":[],"photos":[]}')}catch(e){return {notes:[],colors:[],photos:[]}}}
+function putMood(m){try{localStorage.setItem('pw_mood',JSON.stringify(m))}catch(e){alert('Память браузера заполнена. Удали несколько больших фотографий и попробуй снова.')}}
+function renderMood(el){
+let m=getMood();
+el.innerHTML=`<p class="muted">АРХИВ НАСТРОЕНИЙ / №001</p><h2>Собери атмосферу.</h2><p>Твоя личная коллекция визуальных идей, цветов, фотографий и маленьких деталей.</p>
+<div class="mood-section"><h3>✿ Цветовая палитра</h3><div class="mood-actions"><input id="moodColor" type="color" value="#c7e7ee" aria-label="Выбрать цвет"><button class="secondary" onclick="addMoodColor()">＋ добавить цвет</button></div><div class="swatches">${m.colors.map((c,i)=>`<div class="swatch" style="background:${c}"><button aria-label="Удалить цвет" onclick="deleteMood('colors',${i})">×</button></div>`).join('')||'<span class="muted">Пока нет цветов — выбери первый.</span>'}</div></div>
+<div class="mood-section"><h3>▧ Фотографии</h3><p class="muted">Добавляй изображения из галереи устройства. Они останутся в этом браузере.</p><input id="moodPhotos" class="mood-input" type="file" accept="image/*" multiple onchange="addMoodPhotos(event)"><div class="mood-grid">${m.photos.map((p,i)=>`<div class="mood-item"><img src="${p.data}" alt="Фотография мудборда"><p>${esc(p.name)}</p><button class="secondary" onclick="deleteMood('photos',${i})">удалить</button></div>`).join('')||'<div class="mood-empty">Здесь появятся твои фотографии.</div>'}</div></div>
+<div class="mood-section"><h3>✎ Заметки</h3><input id="moodNoteTitle" class="mood-input" placeholder="Название, например: поздняя осень"><textarea id="moodNoteText" class="mood-input" rows="3" placeholder="Запиши атмосферу, идею или детали..."></textarea><button class="primary" onclick="addMoodNote()">＋ сохранить заметку</button><div>${m.notes.map((n,i)=>`<div class="saved-page"><b>${esc(n.title)}</b><p>${esc(n.text)}</p><button class="secondary" onclick="deleteMood('notes',${i})">удалить</button></div>`).join('')||'<div class="mood-empty">Твои заметки будут храниться здесь.</div>'}</div></div>
+<p class="muted">Твои материалы сохраняются на этом устройстве в этом браузере. Они не отправляются на сайт.</p>`;
+}
+function addMoodColor(){let m=getMood(),c=document.getElementById('moodColor').value;if(!m.colors.includes(c)){m.colors.push(c);putMood(m);renderMood(document.getElementById('browserContent'))}}
+function addMoodNote(){let title=document.getElementById('moodNoteTitle').value.trim(),text=document.getElementById('moodNoteText').value.trim();if(!title&&!text){alert('Сначала напиши заметку.');return}let m=getMood();m.notes.unshift({title:title||'без названия',text});putMood(m);renderMood(document.getElementById('browserContent'))}
+function deleteMood(type,i){let m=getMood();m[type].splice(i,1);putMood(m);renderMood(document.getElementById('browserContent'))}
+function addMoodPhotos(event){
+let files=Array.from(event.target.files||[]);if(!files.length)return;
+let m=getMood(),done=0;
+files.forEach(file=>{if(!file.type.startsWith('image/')){done++;return}let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>{let canvas=document.createElement('canvas'),scale=Math.min(1,1000/Math.max(img.width,img.height));canvas.width=Math.round(img.width*scale);canvas.height=Math.round(img.height*scale);canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);m.photos.push({name:file.name.replace(/\.[^.]+$/,''),data:canvas.toDataURL('image/jpeg',.72)});done++;if(done===files.length){putMood(m);renderMood(document.getElementById('browserContent'))}};img.onerror=()=>{done++;if(done===files.length){putMood(m);renderMood(document.getElementById('browserContent'))}};img.src=reader.result};reader.onerror=()=>{done++;if(done===files.length){putMood(m);renderMood(document.getElementById('browserContent'))}};reader.readAsDataURL(file)});
+}
+function showPage(i){let p=JSON.parse(localStorage.getItem('pw_pages')||'[]')[i];if(p)document.getElementById('browserContent').innerHTML='<h2>'+esc(p.title)+'</h2><div class="saved-page">'+esc(p.body)+'</div>'}
+function savePage(){let title=document.getElementById('pageTitle').value.trim()||'без названия',body=document.getElementById('pageBody').value.trim(),p=JSON.parse(localStorage.getItem('pw_pages')||'[]');p.push({title,body});localStorage.setItem('pw_pages',JSON.stringify(p));document.getElementById('pageTitle').value='';document.getElementById('pageBody').value='';document.getElementById('count').textContent=(6+p.length)+' адресов ждут тебя';document.getElementById('pageOutput').innerHTML=p.map((x,i)=>`<button class="site-link" onclick="openWindow('browser');navigate('my.pages');setTimeout(()=>showPage(${i}),30)"><b>${esc(x.title)}</b><span class="muted">открыть</span></button>`).join('')}
+document.getElementById('dateText').textContent=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long'});render();
+</script>
+</body></html>
