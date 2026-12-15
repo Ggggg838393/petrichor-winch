@@ -25,6 +25,21 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 .tools,.tabs{display:flex;gap:6px;overflow:auto;margin:6px 0 12px}.tools button,.tab,.primary,.site-link,.secondary{border:1px solid #c5dadd;background:#f4fbfb;border-radius:9px;padding:9px 11px}.tools button{flex:1}.tab{white-space:nowrap;font-size:11px}.tab.active{background:#dceff0;font-weight:bold}
 .site-list{display:grid;gap:9px}.site-link{display:block;width:100%;text-align:left;color:var(--ink);margin:7px 0}.site-link b{display:block}.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.mini-card,.saved-page,.empty{background:#f6fbfb;border:1px solid #d2e3e5;border-radius:10px;padding:12px;margin:9px 0}.saved-page{background:#fff7f2;border-color:#ead3cc;white-space:pre-wrap}.primary{background:#d7edf0;font-weight:bold}.secondary{background:#fff;border:1px solid #c5dadd;border-radius:9px;padding:9px 11px}
 .mood-section{border-top:1px solid #d6e5e6;margin-top:17px;padding-top:13px}.mood-section h3{font-size:13px;margin:4px 0 8px}.mood-actions{display:flex;gap:7px;flex-wrap:wrap}.mood-actions button{flex:1}.swatches{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}.swatch{width:43px;height:43px;border-radius:10px;border:1px solid #ffffff;box-shadow:0 1px 5px #29424a30;position:relative}.swatch button{position:absolute;right:-5px;top:-7px;border:0;border-radius:50%;background:#fff;width:19px;height:19px;font-size:12px;padding:0}.mood-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}.mood-item{border:1px solid #d2e3e5;border-radius:10px;background:#fff;padding:8px;min-width:0}.mood-item img{width:100%;height:130px;object-fit:cover;border-radius:7px;display:block}.mood-item p{margin:7px 0;white-space:pre-wrap;overflow-wrap:anywhere}.mood-item button{font-size:11px}.mood-empty{padding:13px;background:#f6fbfb;border-radius:10px;color:#718b91;font-size:12px}
+
+/* radio.petrichor v0.4 */
+.radio-shell{background:linear-gradient(145deg,#e4f2f3,#f8eeee);border:1px solid #c8dfe1;border-radius:13px;padding:13px;margin:12px 0}
+.radio-player{display:grid;grid-template-columns:82px 1fr;gap:12px;align-items:center;background:#ffffffd9;border:1px solid #d5e5e6;border-radius:12px;padding:10px}
+.radio-cover{width:82px;height:82px;border-radius:9px;object-fit:cover;background:linear-gradient(135deg,#c7e7ee,#f3deda);display:grid;place-items:center;font-size:27px;color:#71939a}
+.radio-player h3{margin:0 0 5px;font-size:14px}.radio-player p{margin:3px 0;color:#718b91;font-size:11px;overflow-wrap:anywhere}
+.radio-form{background:#f7fbfb;border:1px solid #d2e3e5;border-radius:11px;padding:12px;margin:12px 0}
+.radio-form label{display:block;font-size:11px;color:#577983;margin-top:8px}
+.radio-form input,.radio-form textarea,.radio-filter{width:100%;padding:10px;border:1px solid #c5dadd;border-radius:8px;background:#fff;color:var(--ink);margin:4px 0}
+.radio-track{display:grid;grid-template-columns:54px 1fr;gap:10px;padding:10px;background:#fff;border:1px solid #d2e3e5;border-radius:10px;margin:8px 0;align-items:center}
+.radio-track img{width:54px;height:54px;object-fit:cover;border-radius:7px;background:#e4f2f3}
+.radio-track h4{margin:0 0 4px;font-size:13px}.radio-track p{font-size:11px;color:#718b91;margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.radio-track-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.radio-track-actions button,.radio-track-actions a{font-size:10px;padding:6px 8px;border:1px solid #c5dadd;border-radius:7px;background:#f4fbfb;color:var(--ink);text-decoration:none}
+.radio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+
 </style>
 </head>
 <body>
@@ -40,7 +55,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <button class="app" onclick="goSite('character.wiki')"><span class="app-icon">▤</span><span>character.wiki</span></button>
 <button class="app" onclick="goSite('lost.page')"><span class="app-icon">✧</span><span>lost.page</span></button>
 <button class="app" onclick="openWindow('pages')"><span class="app-icon">＋</span><span>Мои страницы</span></button>
-</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.3 · пространство принадлежит тебе</p>
+</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.4 · пространство принадлежит тебе</p>
 </main>
 <nav class="dock"><button onclick="closeAll()">⌂</button><button onclick="openWindow('browser')">⌕</button><button onclick="openWindow('pages')">▧</button><button onclick="openWindow('about')">ⓘ</button></nav>
 <section class="window" id="browser"><div class="winbar"><span>⌕ внутренний браузер</span><button onclick="closeAll()">✕</button></div><div class="winbody">
@@ -50,7 +65,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <section class="window" id="wiki"><div class="winbar"><span>▤ character.wiki</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>Кто оставил след?</h2><p>Здесь будут профили персонажей, цитаты, связи, любимые сцены и фандомные заметки.</p></div></section>
 <section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">СЛУЧАЙНАЯ НАХОДКА</p><h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button></div></section>
 <section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">Страницы сохраняются только в этом браузере на твоём устройстве.</p></div></section>
-<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.3 — внутренний браузер и личный архив настроений.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.4 — внутренний браузер, архив настроений и личная радиостанция.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
 <script>
 const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','lost.page':'lost','my.pages':'pages'};
 let tabs=[{id:1,items:['petrichor://home'],pos:0}],active=1,next=2;
@@ -71,6 +86,7 @@ let id=resolve(addr()),el=document.getElementById('browserContent');
 if(id==='home'){el.innerHTML='<p class="muted">ВНУТРЕННЯЯ СЕТЬ / ГЛАВНАЯ</p><h2>Куда сегодня?</h2>'+['moodboard.exe','radio.petrichor','character.wiki','lost.page','my.pages'].map(a=>`<button class="site-link" onclick="navigate('${a}')"><b>${a}</b><span class="muted">открыть страницу</span></button>`).join('');return}
 if(id==='pages'){let p=JSON.parse(localStorage.getItem('pw_pages')||'[]');el.innerHTML='<h2>Твои страницы</h2>'+(p.length?p.map((x,i)=>`<button class="site-link" onclick="showPage(${i})"><b>${esc(x.title)}</b><span class="muted">открыть</span></button>`).join(''):'<div class="empty">Пока пусто. Создай страницу через «Мои страницы» на рабочем столе.</div>');return}
 if(id==='mood'){renderMood(el);return}
+if(id==='radio'){renderRadio(el);return}
 const content={radio:'<h2>Твоя радиостанция.</h2><p>Место для названий песен, альбомов и музыкальных воспоминаний.</p><div class="saved-page">сейчас в эфире: тишина между треками ♡</div>',wiki:'<h2>Кто оставил след?</h2><p>Профили персонажей, цитаты, связи и фандомные заметки.</p>',lost:'<h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button>'};el.innerHTML=content[id]||'<div class="empty">Страница пока пуста.</div>'}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getMood(){try{return JSON.parse(localStorage.getItem('pw_mood')||'{"notes":[],"colors":[],"photos":[]}')}catch(e){return {notes:[],colors:[],photos:[]}}}
@@ -83,6 +99,36 @@ el.innerHTML=`<p class="muted">АРХИВ НАСТРОЕНИЙ / №001</p><h2>�
 <div class="mood-section"><h3>✎ Заметки</h3><input id="moodNoteTitle" class="mood-input" placeholder="Название, например: поздняя осень"><textarea id="moodNoteText" class="mood-input" rows="3" placeholder="Запиши атмосферу, идею или детали..."></textarea><button class="primary" onclick="addMoodNote()">＋ сохранить заметку</button><div>${m.notes.map((n,i)=>`<div class="saved-page"><b>${esc(n.title)}</b><p>${esc(n.text)}</p><button class="secondary" onclick="deleteMood('notes',${i})">удалить</button></div>`).join('')||'<div class="mood-empty">Твои заметки будут храниться здесь.</div>'}</div></div>
 <p class="muted">Твои материалы сохраняются на этом устройстве в этом браузере. Они не отправляются на сайт.</p>`;
 }
+function getRadio(){try{return JSON.parse(localStorage.getItem('pw_radio')||'[]')}catch(e){return []}}
+function putRadio(items){try{localStorage.setItem('pw_radio',JSON.stringify(items));return true}catch(e){alert('Не удалось сохранить запись. Попробуй убрать слишком длинную ссылку или заметку.');return false}}
+let radioFilter='all',radioEditing=-1;
+function safeHttp(u){try{let x=new URL((u||'').trim());return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch(e){return ''}}
+function renderRadio(el){
+ let items=getRadio(),shown=items.map((x,i)=>({...x,_i:i})).filter(x=>radioFilter==='all'||(radioFilter==='favorites'?x.favorite:(x.collection||'Без подборки')===radioFilter));
+ let edit=radioEditing>=0?items[radioEditing]:null;
+ let collections=[...new Set(items.map(x=>x.collection||'Без подборки'))];
+ el.innerHTML=`<p class="muted">PERSONAL MUSIC ARCHIVE / 001</p><div class="radio-head"><div><h2>radio.petrichor ♫</h2><p>Твоя маленькая музыкальная станция.</p></div><span class="muted">${items.length} ${items.length===1?'трек':items.length>1&&items.length<5?'трека':'треков'}</span></div>
+ <div class="radio-shell"><div class="radio-player"><div class="radio-cover">♫</div><div><span class="muted">СЕЙЧАС В ТВОЁМ АРХИВЕ</span><h3>${items.length?esc(items[0].title):'тишина между треками'}</h3><p>${items.length?esc(items[0].artist):'добавь первую песню'}</p><p>старый интернет · личная коллекция</p></div></div></div>
+ <div class="radio-form"><h3>${edit?'✎ Изменить запись':'＋ Добавить трек'}</h3>
+ <label>Название песни *</label><input id="radioTitle" placeholder="например, название песни" value="${edit?esc(edit.title):''}">
+ <label>Исполнитель</label><input id="radioArtist" placeholder="имя исполнителя" value="${edit?esc(edit.artist):''}">
+ <label>Ссылка на прослушивание</label><input id="radioLink" type="url" placeholder="https://..." value="${edit?esc(edit.link):''}">
+ <label>Ссылка на обложку альбома</label><input id="radioCover" type="url" placeholder="https://... (необязательно)" value="${edit?esc(edit.cover):''}">
+ <label>Подборка</label><input id="radioCollection" placeholder="например, rainy nights" value="${edit?esc(edit.collection):''}">
+ <label>Заметка</label><textarea id="radioNote" rows="2" placeholder="с чем у тебя ассоциируется эта песня?">${edit?esc(edit.note):''}</textarea>
+ <div class="mood-actions"><button class="primary" onclick="saveRadioTrack()">${edit?'Сохранить изменения':'Добавить в архив'}</button>${edit?'<button class="secondary" onclick="cancelRadioEdit()">Отмена</button>':''}</div></div>
+ <div class="radio-head"><h3>Твоя коллекция</h3></div>
+ <select class="radio-filter" onchange="setRadioFilter(this.value)"><option value="all" ${radioFilter==='all'?'selected':''}>Все треки</option><option value="favorites" ${radioFilter==='favorites'?'selected':''}>Избранное</option>${collections.map(c=>`<option value="${esc(c)}" ${radioFilter===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
+ <div>${shown.length?shown.map(x=>{let cover=safeHttp(x.cover),link=safeHttp(x.link);return `<article class="radio-track"><img src="${cover||''}" alt="" onerror="this.style.visibility='hidden'"><div><h4>${esc(x.title)}</h4><p>${esc(x.artist||'неизвестный исполнитель')} · ${esc(x.collection||'Без подборки')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="radio-track-actions">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">▶ слушать</a>`:'<span class="muted">ссылка не добавлена</span>'}<button onclick="toggleRadioFavorite(${x._i})">${x.favorite?'★ в избранном':'☆ в избранное'}</button><button onclick="editRadioTrack(${x._i})">изменить</button><button onclick="deleteRadioTrack(${x._i})">удалить</button></div></div></article>`}).join(''):'<div class="mood-empty">Здесь пока тихо. Добавь первый трек в свою радиостанцию.</div>'}</div>
+ <p class="muted">Записи хранятся локально в браузере на этом устройстве. Ссылки открывают музыкальный сервис отдельно.</p>`;
+}
+function refreshRadio(){renderRadio(document.getElementById('browserContent'))}
+function setRadioFilter(v){radioFilter=v;radioEditing=-1;refreshRadio()}
+function saveRadioTrack(){let title=document.getElementById('radioTitle').value.trim();if(!title){alert('Добавь название песни.');return}let link=document.getElementById('radioLink').value.trim(),cover=document.getElementById('radioCover').value.trim();if(link&&!safeHttp(link)){alert('Ссылка на прослушивание должна начинаться с http:// или https://');return}if(cover&&!safeHttp(cover)){alert('Ссылка на обложку должна начинаться с http:// или https://');return}let items=getRadio(),old=radioEditing>=0?items[radioEditing]:null,obj={title,artist:document.getElementById('radioArtist').value.trim(),link,cover,collection:document.getElementById('radioCollection').value.trim()||'Без подборки',note:document.getElementById('radioNote').value.trim(),favorite:old?!!old.favorite:false};if(radioEditing>=0)items[radioEditing]=obj;else items.unshift(obj);if(putRadio(items)){radioEditing=-1;radioFilter='all';refreshRadio()}}
+function editRadioTrack(i){radioEditing=i;refreshRadio();document.getElementById('radioTitle').focus()}
+function cancelRadioEdit(){radioEditing=-1;refreshRadio()}
+function deleteRadioTrack(i){if(!confirm('Удалить этот трек из архива?'))return;let items=getRadio();items.splice(i,1);putRadio(items);radioEditing=-1;refreshRadio()}
+function toggleRadioFavorite(i){let items=getRadio();items[i].favorite=!items[i].favorite;putRadio(items);refreshRadio()}
 function addMoodColor(){let m=getMood(),c=document.getElementById('moodColor').value;if(!m.colors.includes(c)){m.colors.push(c);putMood(m);renderMood(document.getElementById('browserContent'))}}
 function addMoodNote(){let title=document.getElementById('moodNoteTitle').value.trim(),text=document.getElementById('moodNoteText').value.trim();if(!title&&!text){alert('Сначала напиши заметку.');return}let m=getMood();m.notes.unshift({title:title||'без названия',text});putMood(m);renderMood(document.getElementById('browserContent'))}
 function deleteMood(type,i){let m=getMood();m[type].splice(i,1);putMood(m);renderMood(document.getElementById('browserContent'))}
