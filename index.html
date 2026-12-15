@@ -39,6 +39,8 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 .radio-track h4{margin:0 0 4px;font-size:13px}.radio-track p{font-size:11px;color:#718b91;margin:3px 0;white-space:pre-wrap;overflow-wrap:anywhere}
 .radio-track-actions{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}.radio-track-actions button,.radio-track-actions a{font-size:10px;padding:6px 8px;border:1px solid #c5dadd;border-radius:7px;background:#f4fbfb;color:var(--ink);text-decoration:none}
 .radio-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.yandex-player{display:block;width:100%;height:180px;border:0;border-radius:10px;background:#fff;margin-top:9px}
+.radio-hint{font-size:11px;color:#718b91;line-height:1.5;margin:8px 0}
 
 </style>
 </head>
@@ -55,7 +57,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <button class="app" onclick="goSite('character.wiki')"><span class="app-icon">▤</span><span>character.wiki</span></button>
 <button class="app" onclick="goSite('lost.page')"><span class="app-icon">✧</span><span>lost.page</span></button>
 <button class="app" onclick="openWindow('pages')"><span class="app-icon">＋</span><span>Мои страницы</span></button>
-</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.4 · пространство принадлежит тебе</p>
+</section><p class="muted" style="text-align:center;margin-top:25px">версия 0.5 · пространство принадлежит тебе</p>
 </main>
 <nav class="dock"><button onclick="closeAll()">⌂</button><button onclick="openWindow('browser')">⌕</button><button onclick="openWindow('pages')">▧</button><button onclick="openWindow('about')">ⓘ</button></nav>
 <section class="window" id="browser"><div class="winbar"><span>⌕ внутренний браузер</span><button onclick="closeAll()">✕</button></div><div class="winbody">
@@ -65,7 +67,7 @@ button,input,textarea{font:inherit}button{cursor:pointer;color:var(--ink)}
 <section class="window" id="wiki"><div class="winbar"><span>▤ character.wiki</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>Кто оставил след?</h2><p>Здесь будут профили персонажей, цитаты, связи, любимые сцены и фандомные заметки.</p></div></section>
 <section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">СЛУЧАЙНАЯ НАХОДКА</p><h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button></div></section>
 <section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">Страницы сохраняются только в этом браузере на твоём устройстве.</p></div></section>
-<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.4 — внутренний браузер, архив настроений и личная радиостанция.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.5 — внутренний браузер, архив настроений и радиостанция со встроенным плеером Яндекс Музыки.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
 <script>
 const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','lost.page':'lost','my.pages':'pages'};
 let tabs=[{id:1,items:['petrichor://home'],pos:0}],active=1,next=2;
@@ -103,6 +105,17 @@ function getRadio(){try{return JSON.parse(localStorage.getItem('pw_radio')||'[]'
 function putRadio(items){try{localStorage.setItem('pw_radio',JSON.stringify(items));return true}catch(e){alert('Не удалось сохранить запись. Попробуй убрать слишком длинную ссылку или заметку.');return false}}
 let radioFilter='all',radioEditing=-1;
 function safeHttp(u){try{let x=new URL((u||'').trim());return x.protocol==='https:'||x.protocol==='http:'?x.href:''}catch(e){return ''}}
+function yandexEmbed(u){
+ try{
+  let x=new URL((u||'').trim());
+  if(!['music.yandex.ru','music.yandex.com','music.yandex.kz','music.yandex.by'].includes(x.hostname))return '';
+  let m=x.pathname.match(/^\/album\/(\d+)\/track\/(\d+)\/?$/);
+  if(m)return 'https://music.yandex.ru/iframe/#track/'+m[2]+'/'+m[1];
+  let iframe=x.href.match(/^https:\/\/music\.yandex\.ru\/iframe\/#track\/(\d+)\/(\d+)/);
+  if(iframe)return 'https://music.yandex.ru/iframe/#track/'+iframe[1]+'/'+iframe[2];
+  return '';
+ }catch(e){return ''}
+}
 function renderRadio(el){
  let items=getRadio(),shown=items.map((x,i)=>({...x,_i:i})).filter(x=>radioFilter==='all'||(radioFilter==='favorites'?x.favorite:(x.collection||'Без подборки')===radioFilter));
  let edit=radioEditing>=0?items[radioEditing]:null;
@@ -112,19 +125,19 @@ function renderRadio(el){
  <div class="radio-form"><h3>${edit?'✎ Изменить запись':'＋ Добавить трек'}</h3>
  <label>Название песни *</label><input id="radioTitle" placeholder="например, название песни" value="${edit?esc(edit.title):''}">
  <label>Исполнитель</label><input id="radioArtist" placeholder="имя исполнителя" value="${edit?esc(edit.artist):''}">
- <label>Ссылка на прослушивание</label><input id="radioLink" type="url" placeholder="https://..." value="${edit?esc(edit.link):''}">
+ <label>Ссылка на прослушивание</label><input id="radioLink" type="url" placeholder="Вставь ссылку на трек из Яндекс Музыки" value="${edit?esc(edit.link):''}"><p class="radio-hint">Ссылки вида music.yandex.ru/album/.../track/... откроются встроенным плеером. Другие ссылки останутся обычными.</p>
  <label>Ссылка на обложку альбома</label><input id="radioCover" type="url" placeholder="https://... (необязательно)" value="${edit?esc(edit.cover):''}">
  <label>Подборка</label><input id="radioCollection" placeholder="например, rainy nights" value="${edit?esc(edit.collection):''}">
  <label>Заметка</label><textarea id="radioNote" rows="2" placeholder="с чем у тебя ассоциируется эта песня?">${edit?esc(edit.note):''}</textarea>
  <div class="mood-actions"><button class="primary" onclick="saveRadioTrack()">${edit?'Сохранить изменения':'Добавить в архив'}</button>${edit?'<button class="secondary" onclick="cancelRadioEdit()">Отмена</button>':''}</div></div>
  <div class="radio-head"><h3>Твоя коллекция</h3></div>
  <select class="radio-filter" onchange="setRadioFilter(this.value)"><option value="all" ${radioFilter==='all'?'selected':''}>Все треки</option><option value="favorites" ${radioFilter==='favorites'?'selected':''}>Избранное</option>${collections.map(c=>`<option value="${esc(c)}" ${radioFilter===c?'selected':''}>${esc(c)}</option>`).join('')}</select>
- <div>${shown.length?shown.map(x=>{let cover=safeHttp(x.cover),link=safeHttp(x.link);return `<article class="radio-track"><img src="${cover||''}" alt="" onerror="this.style.visibility='hidden'"><div><h4>${esc(x.title)}</h4><p>${esc(x.artist||'неизвестный исполнитель')} · ${esc(x.collection||'Без подборки')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="radio-track-actions">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">▶ слушать</a>`:'<span class="muted">ссылка не добавлена</span>'}<button onclick="toggleRadioFavorite(${x._i})">${x.favorite?'★ в избранном':'☆ в избранное'}</button><button onclick="editRadioTrack(${x._i})">изменить</button><button onclick="deleteRadioTrack(${x._i})">удалить</button></div></div></article>`}).join(''):'<div class="mood-empty">Здесь пока тихо. Добавь первый трек в свою радиостанцию.</div>'}</div>
- <p class="muted">Записи хранятся локально в браузере на этом устройстве. Ссылки открывают музыкальный сервис отдельно.</p>`;
+ <div>${shown.length?shown.map(x=>{let cover=safeHttp(x.cover),link=safeHttp(x.link),embed=yandexEmbed(x.link);return `<article class="radio-track"><img src="${cover||''}" alt="" onerror="this.style.visibility='hidden'"><div><h4>${esc(x.title)}</h4><p>${esc(x.artist||'неизвестный исполнитель')} · ${esc(x.collection||'Без подборки')}</p>${x.note?`<p>${esc(x.note)}</p>`:''}<div class="radio-track-actions">${link?`<a href="${esc(link)}" target="_blank" rel="noopener">↗ открыть трек</a>`:'<span class="muted">ссылка не добавлена</span>'}<button onclick="toggleRadioFavorite(${x._i})">${x.favorite?'★ в избранном':'☆ в избранное'}</button><button onclick="editRadioTrack(${x._i})">изменить</button><button onclick="deleteRadioTrack(${x._i})">удалить</button></div>${embed?`<iframe class="yandex-player" src="${esc(embed)}" title="Плеер Яндекс Музыки: ${esc(x.title)}" loading="lazy" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" frameborder="0"></iframe>`:''}</div></article>`}).join(''):'<div class="mood-empty">Здесь пока тихо. Добавь первый трек в свою радиостанцию.</div>'}</div>
+ <p class="muted">Записи хранятся локально в браузере на этом устройстве. Встроенное воспроизведение предоставляет Яндекс Музыка; для некоторых треков могут действовать ограничения доступа или подписки.</p>`;
 }
 function refreshRadio(){renderRadio(document.getElementById('browserContent'))}
 function setRadioFilter(v){radioFilter=v;radioEditing=-1;refreshRadio()}
-function saveRadioTrack(){let title=document.getElementById('radioTitle').value.trim();if(!title){alert('Добавь название песни.');return}let link=document.getElementById('radioLink').value.trim(),cover=document.getElementById('radioCover').value.trim();if(link&&!safeHttp(link)){alert('Ссылка на прослушивание должна начинаться с http:// или https://');return}if(cover&&!safeHttp(cover)){alert('Ссылка на обложку должна начинаться с http:// или https://');return}let items=getRadio(),old=radioEditing>=0?items[radioEditing]:null,obj={title,artist:document.getElementById('radioArtist').value.trim(),link,cover,collection:document.getElementById('radioCollection').value.trim()||'Без подборки',note:document.getElementById('radioNote').value.trim(),favorite:old?!!old.favorite:false};if(radioEditing>=0)items[radioEditing]=obj;else items.unshift(obj);if(putRadio(items)){radioEditing=-1;radioFilter='all';refreshRadio()}}
+function saveRadioTrack(){let title=document.getElementById('radioTitle').value.trim();if(!title){alert('Добавь название песни.');return}let link=document.getElementById('radioLink').value.trim(),cover=document.getElementById('radioCover').value.trim();if(link&&!safeHttp(link)){alert('Проверь ссылку на прослушивание. Нужен полный адрес с https://');return}if(cover&&!safeHttp(cover)){alert('Ссылка на обложку должна начинаться с http:// или https://');return}let items=getRadio(),old=radioEditing>=0?items[radioEditing]:null,obj={title,artist:document.getElementById('radioArtist').value.trim(),link,cover,collection:document.getElementById('radioCollection').value.trim()||'Без подборки',note:document.getElementById('radioNote').value.trim(),favorite:old?!!old.favorite:false};if(radioEditing>=0)items[radioEditing]=obj;else items.unshift(obj);if(putRadio(items)){radioEditing=-1;radioFilter='all';refreshRadio()}}
 function editRadioTrack(i){radioEditing=i;refreshRadio();document.getElementById('radioTitle').focus()}
 function cancelRadioEdit(){radioEditing=-1;refreshRadio()}
 function deleteRadioTrack(i){if(!confirm('Удалить этот трек из архива?'))return;let items=getRadio();items.splice(i,1);putRadio(items);radioEditing=-1;refreshRadio()}
