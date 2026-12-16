@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="petrichor.winch">
 <title>petrichor.winch</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 :root{--ink:#29424a;--line:#b6d0d4;--glass:rgba(250,255,255,.93)}
 *{box-sizing:border-box}body{margin:0;color:var(--ink);font-family:Tahoma,Verdana,sans-serif;min-height:100vh;background:linear-gradient(145deg,#c7e7ee,#e9f2e7 52%,#f6e2dc)}
@@ -93,6 +94,15 @@ body{background:linear-gradient(145deg,var(--page),var(--page2) 75%);color:var(-
 @media(min-width:520px){.character-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 
+/* guestbook.exe v1.0 */
+.guestbook-hero{padding:14px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(140deg,var(--accent2),var(--panel2));margin:12px 0}
+.guestbook-form{border:1px solid var(--line);border-radius:11px;background:var(--panel2);padding:12px;margin:12px 0}
+.guestbook-form label{display:block;font-size:11px;color:var(--muted);margin:8px 0 3px}
+.guestbook-form input,.guestbook-form textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);margin:3px 0}
+.guestbook-entry{border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:11px;margin:9px 0;overflow-wrap:anywhere}
+.guestbook-entry p{white-space:pre-wrap;margin:7px 0}.guestbook-entry small{color:var(--muted)}
+.guestbook-note{font-size:11px;color:var(--muted);line-height:1.5}
+
 /* arcade.exe v0.9 */
 .arcade-hero{padding:15px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(140deg,var(--accent2),var(--panel2));margin:12px 0}
 .arcade-hero h2{margin:4px 0 7px}.arcade-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
@@ -137,6 +147,7 @@ body{background:linear-gradient(145deg,var(--page),var(--page2) 75%);color:var(-
 <button class="app" onclick="openWindow('settings')"><span class="app-icon">⚙</span><span>Оформление</span></button>
 <button class="app" onclick="openWindow('exchange')"><span class="app-icon">⇄</span><span>Обмен</span></button>
 <button class="app" onclick="goSite('arcade.exe')"><span class="app-icon">🎮</span><span>arcade.exe</span></button>
+<button class="app" onclick="goSite('guestbook.exe')"><span class="app-icon">✉</span><span>guestbook.exe</span></button>
 </section><p class="muted" style="text-align:center;margin-top:25px">версия 0.9 · пространство принадлежит тебе</p>
 </main>
 <nav class="dock"><button onclick="closeAll()">⌂</button><button onclick="openWindow('browser')">⌕</button><button onclick="openWindow('pages')">▧</button><button onclick="openWindow('about')">ⓘ</button></nav>
@@ -149,9 +160,13 @@ body{background:linear-gradient(145deg,var(--page),var(--page2) 75%);color:var(-
 <section class="window" id="lost"><div class="winbar"><span>✧ lost.page</span><button onclick="closeAll()">✕</button></div><div class="winbody" id="lostWindowBody"></div></section>
 <section class="window" id="pages"><div class="winbar"><span>＋ мои страницы</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ЛИЧНАЯ МАСТЕРСКАЯ</p><h2>Создай своё место.</h2><label>Название страницы</label><input id="pageTitle" class="page-input" placeholder="например, мой маленький архив"><label>Текст страницы</label><textarea id="pageBody" class="page-input" rows="5" placeholder="Напиши здесь что-нибудь..."></textarea><button class="primary" onclick="savePage()">Сохранить страницу</button><div id="pageOutput"></div><p class="muted">Страницы сохраняются только в этом браузере на твоём устройстве.</p></div></section>
 <section class="window" id="settings"><div class="winbar"><span>⚙ appearance.exe · оформление</span><button onclick="closeAll()">✕</button></div><div class="winbody"><p class="muted">ВЫБЕРИ ЦВЕТ СВОЕГО ПРОСТРАНСТВА</p><h2>Темы интерфейса</h2><p>Меняются только оттенки. Расположение и функции приложения остаются прежними.</p><div id="themeChoices" class="theme-list"></div><p class="muted">Выбранная тема сохранится на этом устройстве.</p></div></section>
-<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 0.9 — архив lost.page, энциклопедия персонажей, обмен файлами, восемь цветовых тем, внутренний браузер, архив настроений, радиостанция со встроенным плеером Яндекс Музыки и arcade.exe с викторинами и виртуальным питомцем.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
+<section class="window" id="about"><div class="winbar"><span>ⓘ о проекте</span><button onclick="closeAll()">✕</button></div><div class="winbody"><h2>petrichor.winch</h2><p>Версия 1.0 — гостевая книга, архив lost.page, энциклопедия персонажей, обмен файлами, восемь цветовых тем, внутренний браузер, архив настроений, радиостанция со встроенным плеером Яндекс Музыки и arcade.exe с викторинами и виртуальным питомцем.</p><p>Это веб-приложение, а не приложение из App Store. Записи мудборда сохраняются в браузере на твоём устройстве.</p></div></section>
 <script>
-const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','exchange.petrichor':'exchange','lost.page':'lost','my.pages':'pages','arcade.exe':'arcade'};
+const SUPABASE_URL='https://xvkdpwqnxpxbsgqxdsmz.supabase.co';
+const SUPABASE_KEY='sb_publishable_my2bI_QFm4RAGD9dKIeaiA_w47JBD4F';
+const supabaseClient=(window.supabase&&window.supabase.createClient)?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let guestbookBusy=false;
+const known={'home':'home','moodboard.exe':'mood','radio.petrichor':'radio','character.wiki':'wiki','exchange.petrichor':'exchange','lost.page':'lost','my.pages':'pages','arcade.exe':'arcade','guestbook.exe':'guestbook'};
 let tabs=[{id:1,items:['petrichor://home'],pos:0}],active=1,next=2;
 const tab=()=>tabs.find(t=>t.id===active),addr=()=>tab().items[tab().pos];
 function closeAll(){document.querySelectorAll('.window').forEach(x=>x.classList.remove('open'))}
@@ -159,15 +174,15 @@ function openWindow(id){closeAll();if(id==='mood'){goSite('moodboard.exe');retur
 function goSite(a){openWindow('browser');navigate(a)}
 function normalize(a){return a.trim().toLowerCase().replace(/^https?:\/\//,'').replace(/\/$/,'').replace(/^petrichor:\/\//,'')}
 function resolve(a){return known[normalize(a)]||null}
-function navigate(a){let id=resolve(a);if(!id){document.getElementById('address').value=a;document.getElementById('browserContent').innerHTML='<div class="empty">Такого адреса пока нет. Попробуй moodboard.exe, radio.petrichor, character.wiki, lost.page или arcade.exe.</div>';return}let v=id==='home'?'petrichor://home':Object.keys(known).find(k=>known[k]===id);let t=tab();t.items=t.items.slice(0,t.pos+1);t.items.push(v);t.pos++;render()}
+function navigate(a){let id=resolve(a);if(!id){document.getElementById('address').value=a;document.getElementById('browserContent').innerHTML='<div class="empty">Такого адреса пока нет. Попробуй moodboard.exe, radio.petrichor, character.wiki, lost.page, arcade.exe или guestbook.exe.</div>';return}let v=id==='home'?'petrichor://home':Object.keys(known).find(k=>known[k]===id);let t=tab();t.items=t.items.slice(0,t.pos+1);t.items.push(v);t.pos++;render()}
 function goAddress(){navigate(document.getElementById('address').value)}
 function goHome(){navigate('petrichor://home')}
 function step(n){let t=tab();let p=t.pos+n;if(p>=0&&p<t.items.length){t.pos=p;render()}}
-function randomSite(){let a=['moodboard.exe','radio.petrichor','character.wiki','lost.page','arcade.exe'];navigate(a[Math.floor(Math.random()*a.length)])}
+function randomSite(){let a=['moodboard.exe','radio.petrichor','character.wiki','lost.page','arcade.exe','guestbook.exe'];navigate(a[Math.floor(Math.random()*a.length)])}
 function addTab(){tabs.push({id:next++,items:['petrichor://home'],pos:0});active=tabs[tabs.length-1].id;render()}
 function render(){document.getElementById('address').value=addr();document.getElementById('tabs').innerHTML=tabs.map(t=>`<button class="tab ${t.id===active?'active':''}" onclick="active=${t.id};render()">вкладка ${t.id}</button>`).join('')+'<button class="tab" onclick="addTab()">＋ новая</button>';
 let id=resolve(addr()),el=document.getElementById('browserContent');
-if(id==='home'){el.innerHTML='<p class="muted">ВНУТРЕННЯЯ СЕТЬ / ГЛАВНАЯ</p><h2>Куда сегодня?</h2>'+['moodboard.exe','radio.petrichor','character.wiki','lost.page','my.pages','arcade.exe'].map(a=>`<button class="site-link" onclick="navigate('${a}')"><b>${a}</b><span class="muted">открыть страницу</span></button>`).join('');return}
+if(id==='home'){el.innerHTML='<p class="muted">ВНУТРЕННЯЯ СЕТЬ / ГЛАВНАЯ</p><h2>Куда сегодня?</h2>'+['moodboard.exe','radio.petrichor','character.wiki','lost.page','my.pages','arcade.exe','guestbook.exe'].map(a=>`<button class="site-link" onclick="navigate('${a}')"><b>${a}</b><span class="muted">открыть страницу</span></button>`).join('');return}
 if(id==='pages'){let p=JSON.parse(localStorage.getItem('pw_pages')||'[]');el.innerHTML='<h2>Твои страницы</h2>'+(p.length?p.map((x,i)=>`<button class="site-link" onclick="showPage(${i})"><b>${esc(x.title)}</b><span class="muted">открыть</span></button>`).join(''):'<div class="empty">Пока пусто. Создай страницу через «Мои страницы» на рабочем столе.</div>');return}
 if(id==='mood'){renderMood(el);return}
 if(id==='radio'){renderRadio(el);return}
@@ -175,6 +190,7 @@ if(id==='wiki'){renderWiki(el);return}
 if(id==='exchange'){renderExchange(el);return}
 if(id==='lost'){renderLost(el);return}
 if(id==='arcade'){renderArcade(el);return}
+if(id==='guestbook'){renderGuestbook(el);return}
 const content={radio:'<h2>Твоя радиостанция.</h2><p>Место для названий песен, альбомов и музыкальных воспоминаний.</p><div class="saved-page">сейчас в эфире: тишина между треками ♡</div>',wiki:'<h2>Кто оставил след?</h2><p>Профили персонажей, цитаты, связи и фандомные заметки.</p>',lost:'<h2>Страница, которой почти нет.</h2><p>Некоторые места в интернете существуют просто потому, что кому-то захотелось их создать.</p><div class="saved-page">если ты читаешь это, значит, ты уже немного заблудилась. это хорошо.</div><button class="primary" onclick="randomSite()">найти другой адрес</button>'};el.innerHTML=content[id]||'<div class="empty">Страница пока пуста.</div>'}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function getMood(){try{return JSON.parse(localStorage.getItem('pw_mood')||'{"notes":[],"colors":[],"photos":[]}')}catch(e){return {notes:[],colors:[],photos:[]}}}
@@ -393,6 +409,41 @@ function petAction(action){
  if(action==='play'){if(p.energy<15){alert('Питомец устал. Дай ему немного отдохнуть.');return}p.energy=Math.max(0,p.energy-15);p.hunger=Math.max(0,p.hunger-8);p.mood=Math.min(100,p.mood+18);p.played=(p.played||0)+1}
  if(action==='rest'){p.energy=Math.min(100,p.energy+25);p.mood=Math.min(100,p.mood+5)}
  savePet(p);renderPet(document.getElementById('browserContent'));
+}
+
+
+/* guestbook.exe / shared public guestbook */
+function guestbookDate(value){
+ try{return new Date(value).toLocaleString('ru-RU',{day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})}catch(e){return ''}
+}
+async function renderGuestbook(el){
+ el=el||document.getElementById('browserContent');
+ el.innerHTML=`<p class="muted">PUBLIC NETWORK / 001</p><div class="guestbook-hero"><span class="muted">ОТКРЫТАЯ СТРАНИЦА ДЛЯ ВСЕХ</span><h2>guestbook.exe ✉</h2><p>Оставь здесь короткое сообщение. Аккаунт не нужен — записи увидят все посетители.</p></div>
+ <div class="guestbook-form"><h3 style="margin:0 0 7px">Оставить запись</h3><label for="gbName">Имя или псевдоним</label><input id="gbName" maxlength="32" placeholder="Анонимно — тоже можно"><label for="gbMessage">Сообщение</label><textarea id="gbMessage" rows="4" maxlength="500" placeholder="Напиши что-нибудь хорошее..."></textarea><button class="primary" id="gbSend" onclick="sendGuestbookEntry()">Опубликовать</button><p class="guestbook-note">Не указывай личные данные, адреса, номера телефонов или пароли. Максимум 500 символов.</p></div>
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3>Записи посетителей</h3><button class="secondary" onclick="renderGuestbook()">↻ Обновить</button></div><div id="guestbookEntries"><div class="empty">Загружаем записи...</div></div>`;
+ await loadGuestbookEntries();
+}
+async function loadGuestbookEntries(){
+ const box=document.getElementById('guestbookEntries');if(!box)return;
+ if(!supabaseClient){box.innerHTML='<div class="empty">Не удалось подключиться к гостевой книге. Проверь подключение к интернету.</div>';return}
+ const {data,error}=await supabaseClient.from('guestbook').select('id,name,message,created_at').order('created_at',{ascending:false}).limit(100);
+ if(error){box.innerHTML='<div class="empty">Гостевая книга пока не настроена в базе данных. Сначала выполни SQL-настройку в Supabase.</div><p class="guestbook-note">Техническая информация: '+esc(error.message)+'</p>';return}
+ if(!data||!data.length){box.innerHTML='<div class="empty">Пока здесь тихо. Стань первой записью ♡</div>';return}
+ box.innerHTML=data.map(x=>`<article class="guestbook-entry"><b>${esc(x.name||'Аноним')}</b><small style="float:right">${esc(guestbookDate(x.created_at))}</small><p>${esc(x.message)}</p></article>`).join('');
+}
+async function sendGuestbookEntry(){
+ if(guestbookBusy)return;
+ const nameEl=document.getElementById('gbName'),msgEl=document.getElementById('gbMessage'),btn=document.getElementById('gbSend');
+ if(!nameEl||!msgEl)return;
+ const name=nameEl.value.trim().slice(0,32)||'Аноним',message=msgEl.value.trim();
+ if(!message){alert('Сначала напиши сообщение.');return}
+ if(message.length>500){alert('Сообщение слишком длинное. Максимум 500 символов.');return}
+ if(!supabaseClient){alert('Нет подключения к гостевой книге.');return}
+ guestbookBusy=true;if(btn){btn.disabled=true;btn.textContent='Публикуем...'}
+ const {error}=await supabaseClient.from('guestbook').insert({name,message});
+ guestbookBusy=false;if(btn){btn.disabled=false;btn.textContent='Опубликовать'}
+ if(error){alert('Не получилось опубликовать запись. Попробуй ещё раз позже.');return}
+ msgEl.value='';await loadGuestbookEntries();
 }
 
 
